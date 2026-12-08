@@ -82,7 +82,7 @@ h2{font-size:clamp(26px,3.4vw,36px);line-height:1.15;margin:0 0 8px;font-weight:
 .offer .big{font:400 clamp(44px,7vw,84px)/.9 var(--la)}
 .branch{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(16px,3vw,40px);align-items:center;border:2px solid var(--acc);padding:clamp(20px,3vw,36px)}
 .branch .pin{font:400 clamp(56px,8vw,96px)/.85 var(--la);color:var(--acc)}
-.branch p{margin:4px 0 0;font-size:18px}
+.branch p{margin:4px 0 0;font-size:18px}.branch .hours{font-size:15px;color:var(--mute)}.social{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}.social a{min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border:1px solid var(--line);text-decoration:none;font-weight:600;font-size:14px}.social a:hover{border-color:var(--acc);color:var(--acc)}
 @media(max-width:700px){.branch{grid-template-columns:minmax(0,1fr)}}
 footer{padding:32px 0 48px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
 footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
@@ -163,8 +163,8 @@ dialog::backdrop{background:rgba(0,0,0,.72)}
 <section class="band" id="branch"><div class="wrap">
   <div class="branch">
     <div class="pin">TANTA</div>
-    <div><h2>الفرع</h2><p>طنطا، شارع عمر بن عبد العزيز مع شارع سعيد، جنب اللؤلؤات الدمشقي وقريب من مستشفى الرحاب.</p></div>
-    <div class="cta"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=%D8%B4%D8%A7%D8%B1%D8%B9+%D8%B9%D9%85%D8%B1+%D8%A8%D9%86+%D8%B9%D8%A8%D8%AF+%D8%A7%D9%84%D8%B9%D8%B2%D9%8A%D8%B2+%D9%85%D8%B9+%D8%B4%D8%A7%D8%B1%D8%B9+%D8%B3%D8%B9%D9%8A%D8%AF+%D8%B7%D9%86%D8%B7%D8%A7">افتح الخريطة</a></div>
+    <div><h2>الفرع</h2><p>طنطا، شارع عمر بن عبد العزيز مع شارع سعيد، جنب اللؤلؤات الدمشقي وقريب من مستشفى الرحاب.</p><p class="hours">مفتوحين كل يوم من 12 الضهر لـ12 بالليل، والجمعة من 2 الضهر.</p><div class="social"><a href="https://www.facebook.com/mrblack.egypt">فيسبوك</a><a href="https://www.instagram.com/mrblack.eg">إنستجرام</a><a href="https://www.tiktok.com/@mrblack.egypt">تيك توك</a><a href="https://youtube.com/@mrblackstores">يوتيوب</a></div></div>
+    <div class="cta"><a class="btn" href="https://maps.app.goo.gl/dVewnyeGBSNHDDmMA">افتح الخريطة</a><a class="btn ghost" href="tel:01062263585">اتصل 01062263585</a></div>
   </div>
 </div></section>
 </main>
@@ -188,7 +188,7 @@ dialog::backdrop{background:rgba(0,0,0,.72)}
 
 <script>
 {
-const CONFIG={whatsapp:"",updated:"ديسمبر 2026",offer:null};
+const CONFIG={whatsapp:"201062263585",updated:"ديسمبر 2026",offer:null};
 const AR={BLACK:"أسود",WHITE:"أبيض",GRAY:"رمادي",BEIGE:"بيج",NAVY:"كحلي",BLUE:"أزرق",RED:"أحمر",BROWN:"بني",KHAKI:"كاكي",GREEN:"أخضر",BURGUNDY:"نبيتي",YELLOW:"أصفر",CAMEL:"جملي",COFFEE:"قهوة",HAVANA:"هافان",ORANGE:"برتقالي",PINK:"بمبي",SILVER:"فضي",TURQUOISE:"تركواز",OLIVE:"زيتي",GOLD:"دهبي",LEMON:"ليموني",MAUVE:"موف",NEON:"نيون","LIGHT BROWN":"بني فاتح"};
 const HEX={BLACK:"#111",WHITE:"#f4f4f2",GRAY:"#8a8d91",BEIGE:"#d9c7a5",NAVY:"#1f2a44",BLUE:"#2f6fd1",RED:"#c8202b",BROWN:"#6b4226",KHAKI:"#a89a6a",GREEN:"#2e7d4f",BURGUNDY:"#6d1a2a",YELLOW:"#f2c500",CAMEL:"#c19a6b",COFFEE:"#4b3526",HAVANA:"#7b4a2e",ORANGE:"#e8731a",PINK:"#e7a1b6",SILVER:"#c0c0c0",TURQUOISE:"#2bb3a8",OLIVE:"#6b6b2e",GOLD:"#c9a23a",LEMON:"#e9e36b",MAUVE:"#b39ab8",NEON:"#c6f432","LIGHT BROWN":"#a47551"};
 const ACC={"ACC-SPRAY":"سبراي تنظيف","ACC-LIQUID-POLISH":"ورنيش سايل","ACC-WHITENER":"مبيّض للأبيض","ACC-SHINE":"ملمّع","ACC-SHOEHORN-PINK":"لبّيسة","ACC-SHOEHORN-BLACK":"لبّيسة سودا","ACC-SHOEHORN-WOOD":"لبّيسة خشب","ACC-SOCKS":"شرابات"};
