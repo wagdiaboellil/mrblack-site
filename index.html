@@ -70,6 +70,7 @@ h2{font-size:clamp(26px,3.4vw,36px);line-height:1.15;margin:0 0 8px;font-weight:
 .deal{border:1px solid var(--line);display:grid}.deal div{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:10px 14px;border-top:1px solid var(--line)}.deal div:first-child{border-top:0;background:var(--acc);color:var(--accink)}.deal b{font:400 28px/1 var(--la);white-space:nowrap}.deal div:first-child b{font-size:36px}.deal span small{display:block;font-size:12px;opacity:.75}
 .otag{position:absolute;top:8px;inset-inline-start:8px;background:#e02b2b;color:#fff;font-size:12px;font-weight:700;padding:2px 8px}.ofl{font-size:13px;font-weight:700;color:var(--acc)}
 .odeal{border:2px solid var(--acc);padding:12px 14px;display:grid;gap:4px}.odeal b{font:400 26px/1 var(--la);color:var(--acc)}.odeal small{color:var(--mute);font-size:13px}.odeal .t{font-weight:700}
+.orail{margin-top:26px}.orail h3{margin:0 0 4px;font-size:clamp(18px,2.6vw,24px)}.orail p{margin:0 0 12px;color:var(--mut,#aaa);font-size:14px}.oscroll{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(150px,190px);gap:12px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory}.oscroll .card{scroll-snap-align:start}.oscroll .card .meta{padding:10px}.oscroll .ofp{color:var(--acc);font-weight:800;font-size:17px}.oscroll .ofs{font-size:12px;opacity:.75}
 .olist{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:8px}.olist li{background:rgba(0,0,0,.12);padding:10px 12px}.olist b{font-weight:800}
 .hot{position:absolute;top:8px;inset-inline-end:8px;background:var(--acc);color:var(--accink);font-size:12px;font-weight:700;padding:2px 8px}
 .more{display:flex;justify-content:center;margin-top:20px}
@@ -129,6 +130,14 @@ dialog::backdrop{background:rgba(0,0,0,.72)}
   <div class="stack" id="stack" aria-hidden="true"></div>
 </section>
 
+<section class="band" id="offers"><div class="wrap">
+  <div class="offer">
+    <div><h2 id="offTitle">العروض</h2><p id="offText">عروض الأسبوع بتتعلن هنا وعلى صفحتنا. اسأل في الفرع على عرض النهارده.</p><ul class="olist" id="offList" hidden></ul><button class="btn ghost" id="offGo" hidden style="margin-top:14px;background:var(--accink);color:var(--acc)">شوف موديلات العرض</button></div>
+    <div class="big" id="offBig">SALE</div>
+  </div>
+  <div id="offRails"></div>
+</div></section>
+
 <section class="band" id="models"><div class="wrap">
   <h2>كل الموديلات</h2>
   <p class="sub">دوس على أي موديل تشوف ألوانه والمقاسات المتاحة. الموديلات اللي لسه بتتصور بتظهر بالكود لحد ما صورتها تنزل.</p>
@@ -141,13 +150,6 @@ dialog::backdrop{background:rgba(0,0,0,.72)}
   <div class="count" id="count"></div>
   <div class="grid" id="grid"></div>
   <div class="more"><button class="btn ghost" id="moreBtn" hidden>اعرض أكتر</button></div>
-</div></section>
-
-<section class="band" id="offers"><div class="wrap">
-  <div class="offer">
-    <div><h2 id="offTitle">العروض</h2><p id="offText">عروض الأسبوع بتتعلن هنا وعلى صفحتنا. اسأل في الفرع على عرض النهارده.</p><ul class="olist" id="offList" hidden></ul><button class="btn ghost" id="offGo" hidden style="margin-top:14px;background:var(--accink);color:var(--acc)">شوف موديلات العرض</button></div>
-    <div class="big" id="offBig">SALE</div>
-  </div>
 </div></section>
 
 <section class="band" id="care" hidden><div class="wrap">
@@ -225,6 +227,13 @@ function chips(){const S=new Set,C=new Set;D.models.forEach(m=>m.colors.forEach(
   $("#fSize").innerHTML=`<button class="chip" aria-pressed="true" data-s="">الكل</button>`+sz.map(s=>`<button class="chip" aria-pressed="false" data-s="${s}">${s}</button>`).join("");
   $("#fColor").innerHTML=`<button class="chip" aria-pressed="true" data-c="">الكل</button>`+co.map(c=>`<button class="chip" aria-pressed="false" data-c="${c}"><span class="dot" style="background:${HEX[c]||"#999"}"></span>${AR[c]}</button>`).join("");}
 let cur=null,ci=0,ii=0;
+function rails(){if(!OF)return;const by={};D.models.forEach(m=>{const o=ofm(m);if(!o)return;const k=o.k=="gift"?"gift":o.k+o.x;(by[k]=by[k]||[]).push(m)});
+  const T={gift:["قطعتين والتانية هدية","خد اتنين من نفس الموديل وادفع تمن واحدة. القطعة لوحدها بسعرها العادي."],pair600:["أي قطعتين بـ600 ج","اختار أي اتنين من الموديلات دي."],pair500:["أي قطعتين بـ500 ج","اختار أي اتنين من الموديلات دي."]};
+  const top=D.models.filter(first).slice(0,6).map(m=>m.f),sc=m=>(first(m)?0:2)+(top.includes(m.f)?-1:0);
+  $("#offRails").innerHTML=["pair500","pair600","gift"].filter(k=>by[k]).map(k=>{const L=by[k].slice().sort((a,b)=>sc(a)-sc(b));
+    return `<div class="orail"><h3>${T[k][0]} <small>(${L.length} موديل)</small></h3><p>${T[k][1]} اسحب يمين وشمال، ودوس على الموديل تشوف ألوانه.</p><div class="oscroll">${L.map(m=>{const f=first(m),o=ofm(m),P=m.p||{};
+      return `<button class="card" data-f="${esc(m.f)}"><div class="ph">${f?`<img loading="lazy" src="${img(f)}" alt="${esc(m.code)}">`:`<span class="code">${esc(m.code)}</span><span class="soon">الصورة قريب</span>`}<span class="otag">عرض</span></div><div class="meta"><b>${esc(m.code)}</b>${o.k=="gift"?`<span class="ofp">القطعتين ${egp(o.x)}</span>${P.a?`<span class="ofs">القطعة لوحدها ${egp(P.a)}</span>`:""}`:`<span class="ofp">أي اتنين ${egp(o.x)}</span>${P.a?`<span class="ofs">القطعة لوحدها ${egp(P.a)}</span>`:""}`}</div></button>`}).join("")}</div></div>`}).join("");
+  $("#offRails").onclick=e=>{const b=e.target.closest(".card");if(b)openM(b.dataset.f)};}
 function openM(f){cur=D.models.find(m=>m.f===f);if(!cur)return;ci=Math.max(0,cur.colors.findIndex(c=>c.img.length));ii=0;drawM();$("#dlg").showModal();history.replaceState(null,"","#m-"+cur.f)}
 function drawM(){const c=cur.colors[ci];$("#dCode").textContent=cur.code;
   const O=ofm(cur);$("#dOff").hidden=!O;if(O){const P=cur.p||{};let t="",x="";
@@ -251,12 +260,13 @@ function init(){
   if(OF){$("#offTitle").textContent="عروض رأس السنة";$("#offText").textContent="لحد الأحد 3 يناير أو لحد ما الكمية تخلص. العرض مش بيتجمع مع أي خصم تاني، والقطعة لوحدها بسعرها العادي.";$("#offBig").textContent="1+1";
     const c=OF.counts,L=[];if(c.gift)L.push(`<b>قطعة والتانية هدية</b> على ${c.gift} موديل: تدفع تمن القطعة الأغلى بس.`);if(c["2_for_600"])L.push(`<b>أي قطعتين بـ600 ج</b> من ${c["2_for_600"]} موديل.`);if(c["2_for_500"])L.push(`<b>أي قطعتين بـ500 ج</b> من ${c["2_for_500"]} موديل.`);
     const g=OF.groups["949"];if(g)L.push(`<b>قطعتين بـ949 ج</b>: قطعة من المجموعة الأولى (${g.A.join("، ")}) وقطعة من المجموعة التانية (${g.B.join("، ")}). اسأل عليهم في الفرع.`);
-    $("#offList").innerHTML=L.map(x=>`<li>${x}</li>`).join("");$("#offList").hidden=false;$("#offGo").hidden=false;$("#offOnly").hidden=false}
+    $("#offList").innerHTML=L.map(x=>`<li>${x}</li>`).join("");$("#offList").hidden=false;$("#offGo").hidden=false;$("#offOnly").hidden=false;rails();
+    $(".hero .cta").insertAdjacentHTML("afterbegin",'<a class="btn" href="#offers">عروض رأس السنة</a>');$('nav a[href="#offers"]').textContent="عروض رأس السنة"}
   else if(CONFIG.offer){$("#offTitle").textContent=CONFIG.offer.title;$("#offText").textContent=CONFIG.offer.text;$("#offBig").textContent=CONFIG.offer.big||""}
   if(CONFIG.whatsapp)$("#howTo").textContent="في الفرع أو على واتساب من زرار الموديل.";
   $("#upd").textContent="آخر تحديث للمخزن: "+CONFIG.updated;
   chips();render();
-  const h=location.hash;if(h.startsWith("#m-"))openM(decodeURIComponent(h.slice(3)));}
+  const h=location.hash;if(h.startsWith("#m-"))openM(decodeURIComponent(h.slice(3)));else if(h=="#offers")setTimeout(()=>$("#offers").scrollIntoView(),50);}
 $("#q").addEventListener("input",()=>{shown=24;if($("#q").value){onlyPh=false;$("#onlyPh").setAttribute("aria-pressed","false")}render()});
 $("#onlyPh").addEventListener("click",e=>{onlyPh=!onlyPh;e.currentTarget.setAttribute("aria-pressed",onlyPh);shown=24;render()});
 $("#fSize").addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(!b)return;size=b.dataset.s||null;$("#fSize").querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===b));shown=24;render()});
