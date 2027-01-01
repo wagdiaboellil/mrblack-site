@@ -170,7 +170,7 @@ dialog::backdrop{background:rgba(0,0,0,.72)}
 <section class="band" id="branch"><div class="wrap">
   <div class="branch">
     <div class="pin">TANTA</div>
-    <div><h2>الفرع</h2><p>طنطا، شارع عمر بن عبد العزيز مع شارع سعيد، جنب لؤلؤة الدمشقي وقريب من مستشفى الرحاب.</p><p class="hours">فاتحين من السبت للأربع من 12 الضهر لـ11 بالليل، والخميس من 12 الضهر لـ12 بالليل، والجمعة من 2 الضهر لـ12 بالليل.</p><div class="social"><a href="https://www.facebook.com/mrblack.egypt">فيسبوك</a><a href="https://www.instagram.com/mrblack.eg">إنستجرام</a><a href="https://www.tiktok.com/@mrblack.egypt">تيك توك</a><a href="https://youtube.com/@mrblackstores">يوتيوب</a></div></div>
+    <div><h2>الفرع</h2><p>طنطا، شارع عمر بن عبد العزيز مع شارع سعيد، جنب لؤلؤة الدمشقي وقريب من مستشفى الرحاب.</p><p class="hours">فاتحين كل يوم من 12 الضهر لـ12 بالليل.</p><div class="social"><a href="https://www.facebook.com/mrblack.egypt">فيسبوك</a><a href="https://www.instagram.com/mrblack.eg">إنستجرام</a><a href="https://www.tiktok.com/@mrblack.egypt">تيك توك</a><a href="https://youtube.com/@mrblackstores">يوتيوب</a></div></div>
     <div class="cta"><a class="btn" href="https://maps.app.goo.gl/dVewnyeGBSNHDDmMA">افتح الخريطة</a><a class="btn ghost" href="tel:01062263585">اتصل 01062263585</a></div>
   </div>
 </div></section>
@@ -283,7 +283,7 @@ $("#dlg").addEventListener("close",()=>history.replaceState(null,""," "));
 $("#dlg").addEventListener("click",e=>{if(e.target.id==="dlg")$("#dlg").close()});
 document.addEventListener("keydown",e=>{if(!$("#dlg").open||!cur)return;const p=cur.colors[ci].img;if(e.key==="ArrowLeft"&&ii<p.length-1){ii++;drawM()}if(e.key==="ArrowRight"&&ii>0){ii--;drawM()}});
 $("#grid").innerHTML='<div class="empty">بيحمّل الموديلات…</div>';
-Promise.all([fetch("data.json").then(r=>r.json()),fetch("offers.json").then(r=>r.ok?r.json():null).catch(()=>null)]).then(([d,o])=>{D=d;if(o&&Date.now()<Date.parse(o.end))OF=o;init()}).catch(()=>{$("#grid").innerHTML='<div class="empty">الموديلات ماحمّلتش. جرّب تعمل ريفريش.</div>'});
+Promise.all([fetch("data.json").then(r=>r.json()),fetch("offers.json").then(r=>r.ok?r.json():null).catch(()=>null)]).then(([d,o])=>{D=d;D.models.forEach(m=>m.colors=m.colors.filter(c=>c.s.length));D.models=D.models.filter(m=>m.colors.length);if(o&&Date.now()<Date.parse(o.end))OF=o;init()}).catch(()=>{$("#grid").innerHTML='<div class="empty">الموديلات ماحمّلتش. جرّب تعمل ريفريش.</div>'});
 }
 </script>
 </body>
