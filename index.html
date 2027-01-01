@@ -112,6 +112,16 @@ dialog::backdrop{background:rgba(0,0,0,.72)}
 @media(max-width:600px){nav{display:none}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.meta b{font-size:20px}.offer{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
+<script>
+/* Google Analytics: stays off until GA_ID is set (one property per brand) */
+var GA_ID="";
+window.trk=function(){};
+if(GA_ID){var s=document.createElement("script");s.async=1;s.src="https://www.googletagmanager.com/gtag/js?id="+GA_ID;document.head.appendChild(s);
+window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag("js",new Date());gtag("config",GA_ID);
+window.trk=function(n,p){try{gtag("event",n,p||{})}catch(e){}};
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a)return;var h=a.href;
+if(h.indexOf("wa.me/")>-1)trk("whatsapp_click",{model:(typeof cur!=="undefined"&&cur&&cur.code)||""});else if(h.indexOf("tel:")==0)trk("phone_click");else if(h.indexOf("maps.app.goo.gl")>-1||h.indexOf("google.com/maps")>-1)trk("map_click");},true);}
+</script>
 </head>
 <body>
 <header class="top"><div class="wrap bar">
@@ -234,7 +244,7 @@ function rails(){if(!OF)return;const by={};D.models.forEach(m=>{const o=ofm(m);i
     return `<div class="orail"><h3>${T[k][0]} <small>(${L.length} موديل)</small></h3><p>${T[k][1]} اسحب يمين وشمال، ودوس على الموديل تشوف ألوانه.</p><div class="oscroll">${L.map(m=>{const f=first(m),o=ofm(m),P=m.p||{};
       return `<button class="card" data-f="${esc(m.f)}"><div class="ph">${f?`<img loading="lazy" src="${img(f)}" alt="${esc(m.code)}">`:`<span class="code">${esc(m.code)}</span><span class="soon">الصورة قريب</span>`}<span class="otag">عرض</span></div><div class="meta"><b>${esc(m.code)}</b>${o.k=="gift"?`<span class="ofp">القطعتين ${egp(o.x)}</span>${P.a?`<span class="ofs">القطعة لوحدها ${egp(P.a)}</span>`:""}`:`<span class="ofp">${o.k=="ab"?"قطعتين":"أي اتنين"} ${egp(o.x)}</span>${P.a?`<span class="ofs">القطعة لوحدها ${egp(P.a)}</span>`:""}`}</div></button>`}).join("")}</div></div>`}).join("");
   $("#offRails").onclick=e=>{const b=e.target.closest(".card");if(b)openM(b.dataset.f)};}
-function openM(f){cur=D.models.find(m=>m.f===f);if(!cur)return;ci=Math.max(0,cur.colors.findIndex(c=>c.img.length));ii=0;drawM();$("#dlg").showModal();history.replaceState(null,"","#m-"+cur.f)}
+function openM(f){cur=D.models.find(m=>m.f===f);if(!cur)return;trk("view_model",{model:cur.code});ci=Math.max(0,cur.colors.findIndex(c=>c.img.length));ii=0;drawM();$("#dlg").showModal();history.replaceState(null,"","#m-"+cur.f)}
 function drawM(){const c=cur.colors[ci];$("#dCode").textContent=cur.code;
   const O=ofm(cur);$("#dOff").hidden=!O;if(O){const P=cur.p||{};let t="",x="";
     if(O.k=="gift"){t="عرض رأس السنة: خد قطعتين وادفع تمن واحدة";x=`<b>${egp(O.x)}</b><small>للقطعتين${P.a?` · القطعة لوحدها ${egp(P.a)}`:""}${P.t?` · القطعتين بالسعر العادي ${egp(P.t*2)}`:""}</small><small>ولو خدت موديلين مختلفين من العرض بتدفع سعر الأغلى فيهم.</small>`}
